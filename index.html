@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%252310b981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'%3E%3C/path%3E%3Cpolyline points='9 22 9 12 15 12 15 22'%3E%3C/polyline%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EstateOS — Real Estate & Smart Property IoT Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-background text-foreground antialiased min-h-screen">
+    <script>
+      window.addEventListener('error', function(e) {
+        var errorDiv = document.createElement('div');
+        errorDiv.style.position = 'fixed';
+        errorDiv.style.top = '0';
+        errorDiv.style.left = '0';
+        errorDiv.style.width = '100%';
+        errorDiv.style.height = '100%';
+        errorDiv.style.backgroundColor = '#030712';
+        errorDiv.style.color = '#ef4444';
+        errorDiv.style.padding = '20px';
+        errorDiv.style.zIndex = '999999';
+        errorDiv.style.fontFamily = 'monospace';
+        errorDiv.style.overflow = 'auto';
+        errorDiv.innerHTML = '<h1 style="font-size: 24px; margin-bottom: 10px;">Window Error</h1>' +
+          '<p style="font-size: 16px; margin-bottom: 10px;">' + e.message + '</p>' +
+          '<pre style="background-color: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #1e293b; color: #fecdd3;">' + 
+          (e.error ? e.error.stack : 'No stack trace available') + '</pre>';
+        document.body.appendChild(errorDiv);
+      });
+      window.addEventListener('unhandledrejection', function(e) {
+        var errorDiv = document.createElement('div');
+        errorDiv.style.position = 'fixed';
+        errorDiv.style.top = '0';
+        errorDiv.style.left = '0';
+        errorDiv.style.width = '100%';
+        errorDiv.style.height = '100%';
+        errorDiv.style.backgroundColor = '#030712';
+        errorDiv.style.color = '#ef4444';
+        errorDiv.style.padding = '20px';
+        errorDiv.style.zIndex = '999999';
+        errorDiv.style.fontFamily = 'monospace';
+        errorDiv.style.overflow = 'auto';
+        errorDiv.innerHTML = '<h1 style="font-size: 24px; margin-bottom: 10px;">Unhandled Rejection</h1>' +
+          '<p style="font-size: 16px; margin-bottom: 10px;">' + e.reason + '</p>' +
+          '<pre style="background-color: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #1e293b; color: #fecdd3;">' + 
+          (e.reason && e.reason.stack ? e.reason.stack : 'No stack trace available') + '</pre>';
+        document.body.appendChild(errorDiv);
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
